@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  forum_app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      # ASP.NET Core configuration for database connection string
+      # This assumes you'll use a connection string named 'DefaultConnection'
+      # and it will be read from configuration (e.g., appsettings.json or environment variables)
+      - ConnectionStrings__DefaultConnection=Host=forum_db;Port=5432;Database=forum_db;Username=forum_user;Password=i_love_faggots
+      - ASPNETCORE_URLS=http://+:8080
+      - ASPNETCORE_ENVIRONMENT=Development
+    depends_on:
+      forum_db:
+        condition: service_healthy
+
+  forum_db:
+    image: postgres:16-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: forum_db
+      POSTGRES_USER: forum_user
+      POSTGRES_PASSWORD: i_love_faggots
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U forum_user -d forum_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  db_data:
