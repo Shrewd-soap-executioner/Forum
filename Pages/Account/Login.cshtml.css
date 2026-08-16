@@ -1,0 +1,26 @@
+﻿
+.login-form {
+    max-width: 360px;
+    margin: 40px auto;
+}
+
+.login-field {
+    margin-bottom: 12px;
+}
+
+.login-field label {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.login-field input {
+    width: 100%;
+    padding: 6px 8px;
+    box-sizing: border-box;
+}
+
+.login-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
